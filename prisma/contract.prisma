@@ -1,0 +1,8 @@
+// use prisma-8
+
+model Product {
+  id        BigInt   @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("Product")
+}
