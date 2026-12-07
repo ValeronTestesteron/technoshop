@@ -11,3 +11,4 @@ export { CheckboxFiltersGroup } from './checkbox-filters-group';
 export { ProductCard } from './product-card';
 export { ProductsGroupList } from './product-group-list';
 export { ThemeProvider } from './theme-provider';
+export { SearchInput } from './search-input';

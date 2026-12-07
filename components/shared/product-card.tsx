@@ -8,15 +8,16 @@ import { Button } from '@/components/ui';
 interface Props {
   id: number;
   name: string;
+  slug: string;
   price: number;
   imageUrl: string;
   className?: string;
 }
 
-export const ProductCard: React.FC<Props> = ({ id, name, price, imageUrl, className }) => {
+export const ProductCard: React.FC<Props> = ({ id, slug, name, price, imageUrl, className }) => {
   return (
     <div className={className}>
-      <Link href={`/products/${id}`}>
+      <Link href={`/product/${slug}`}>
         <div className="relative flex justify-center rounded-lg w-full h-[300px] aspect-[4/3] ">
           <Image
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

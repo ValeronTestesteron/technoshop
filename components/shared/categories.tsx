@@ -5,22 +5,23 @@ import Link from 'next/link';
 
 import { cn } from 'cn';
 import { useCategoryStore } from '@/app/store/category';
+import { Category } from '@/services/categories';
+import { Api } from '@/services/api-client';
 
 interface Props {
   className?: string;
 }
 
-const categories = [
-  { id: 1, name: 'Процессоры' },
-  { id: 2, name: 'Материнские платы' },
-  { id: 3, name: 'Видеокарты' },
-  { id: 4, name: 'Оперативная память' },
-  { id: 5, name: 'Накопители' },
-  { id: 6, name: 'Мониторы' },
-];
-
 export const Categories: React.FC<Props> = ({ className }) => {
   const categoryActiveId = useCategoryStore((state) => state.activeId);
+  const [categories, setCatigories] = React.useState<Category[]>([]);
+
+  React.useEffect(() => {
+    Api.categories
+      .getAll()
+      .then((items) => setCatigories(items))
+      .catch((error) => console.log(error));
+  }, []);
 
   return (
     <nav aria-label="Категории товаров">
@@ -28,7 +29,7 @@ export const Categories: React.FC<Props> = ({ className }) => {
         {categories.map((cat) => (
           <li key={cat.id}>
             <Link
-              href={`/#${cat.name}`}
+              href={`/#${cat.slug}`}
               className={cn(
                 'flex flex-col justify-center gap-3 transition-all hover:text-primary leading-tight',
                 categoryActiveId === cat.id && 'text-primary',

@@ -303,6 +303,13 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -329,6 +336,9 @@
                 },
                 "name": {
                   "column": "name"
+                },
+                "slug": {
+                  "column": "slug"
                 }
               },
               "namespaceId": "public",
@@ -517,6 +527,13 @@
           },
           "Product": {
             "fields": {
+              "brand": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "categoryId": {
                 "nullable": false,
                 "type": {
@@ -555,6 +572,27 @@
                   "kind": "scalar"
                 }
               },
+              "price": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "stock": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -586,6 +624,9 @@
             },
             "storage": {
               "fields": {
+                "brand": {
+                  "column": "brand"
+                },
                 "categoryId": {
                   "column": "categoryId"
                 },
@@ -600,6 +641,15 @@
                 },
                 "name": {
                   "column": "name"
+                },
+                "price": {
+                  "column": "price"
+                },
+                "slug": {
+                  "column": "slug"
+                },
+                "stock": {
+                  "column": "stock"
                 },
                 "updatedAt": {
                   "column": "updatedAt"
@@ -1067,6 +1117,11 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "slug": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -1080,6 +1135,11 @@
                 {
                   "columns": [
                     "name"
+                  ]
+                },
+                {
+                  "columns": [
+                    "slug"
                   ]
                 }
               ]
@@ -1220,6 +1280,11 @@
             },
             "Product": {
               "columns": {
+                "brand": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "categoryId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -1250,6 +1315,25 @@
                 "name": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
+                  "nullable": false
+                },
+                "price": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "slug": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "stock": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
                   "nullable": false
                 },
                 "updatedAt": {
@@ -1285,10 +1369,27 @@
               "indexes": [
                 {
                   "columns": [
+                    "brand"
+                  ],
+                  "name": "Product_brand_idx_13825d71",
+                  "prefix": "Product_brand_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
                     "categoryId"
                   ],
                   "name": "Product_categoryId_idx_15c304f2",
                   "prefix": "Product_categoryId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "categoryId",
+                    "price"
+                  ],
+                  "name": "Product_categoryId_price_idx_d679ef1f",
+                  "prefix": "Product_categoryId_price_idx",
                   "unique": false
                 }
               ],
@@ -1493,7 +1594,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "26212bf68bdb7056f27be971f2e6cbb5b4a9811ca52d5b14d8d3f6194cba05c6"
+    "storageHash": "4a1ee2a7a7d3fe7d5e499ec3d86eb647194d82ff61efef2ae00a29d0fe9a6101"
   },
   "execution": {
     "executionHash": "9849aa5dbc919a88623e84fd7d3e8aaf9eac81a2afadbd6684df0af46e3f6a60",

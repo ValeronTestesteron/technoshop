@@ -19,16 +19,32 @@ export default function Home() {
             <ProductsGroupList
               className="mb-12"
               title="Процессоры"
+              sectionId="processory"
               categoryId={1}
               items={[
-                { id: 1, name: 'AMD Ryzen 7 5700X OEM', price: 15499, imageUrl: picture },
-                { id: 2, name: 'AMD Ryzen 7 7800X3D OEM', price: 25499, imageUrl: picture },
+                {
+                  id: 1,
+                  slug: 'amd-ryzen-7-5700x',
+                  name: 'AMD Ryzen 7 5700X OEM',
+                  price: 15499,
+                  imageUrl: picture,
+                },
+                {
+                  id: 2,
+                  slug: 'amd-ryzen-7-7800x',
+                  name: 'AMD Ryzen 7 7800X3D OEM',
+                  price: 25499,
+                  imageUrl: picture,
+                },
               ]}
             />
             <ProductsGroupList
               title="Материнские платы"
+              sectionId="materinskie-platy"
               categoryId={2}
-              items={[{ id: 1, name: 'GTX 2060', price: 25499, imageUrl: picture }]}
+              items={[
+                { id: 1, slug: 'gtx-2060', name: 'GTX 2060', price: 25499, imageUrl: picture },
+              ]}
             />
           </div>
         </div>

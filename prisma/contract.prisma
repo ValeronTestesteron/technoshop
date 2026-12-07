@@ -25,6 +25,7 @@ model Category {
   id Int @id @default(autoincrement())
 
   name String @unique
+  slug String @unique
   products Product[]
 }
 
@@ -32,13 +33,20 @@ model Product {
   id Int @id @default(autoincrement())
 
   name String
+  slug String
+  brand String
+  price Int
   imageUrl String
+  stock Int @default(0)
 
   category Category @relation(fields: [categoryId], references: [id])
   categoryId Int
 
- createdAt temporal.CreatedAt
-  updatedAt temporal.UpdatedAt  
+  createdAt temporal.CreatedAt
+  updatedAt temporal.UpdatedAt
+
+  @@index([categoryId, price])
+  @@index([brand])
 }
 
 model Cart {

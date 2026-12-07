@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 import { cn } from 'cn';
 
-import { Container } from '@/components/shared';
+import { Container, SearchInput } from '@/components/shared';
 import { Button } from '@/components/ui';
 import { Contrast, Heart, ShoppingCart, User } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -32,7 +32,9 @@ export const Header: React.FC<Props> = ({ className }) => {
           />
         </Link>
 
-        <div className="mx-10 flex-1">12</div>
+        <div className="mx-10 flex-1">
+          <SearchInput />
+        </div>
 
         <div className="flex items-center gap-2">
           <Button size="lg" className="flex items-center gap-1">

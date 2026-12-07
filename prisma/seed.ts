@@ -1,30 +1,13 @@
 import { db } from './db';
+import productsMock from './mockData/products.json';
 
 const categories = [
-  { name: 'Процессоры' },
-  { name: 'Материнские платы' },
-  { name: 'Видеокарты' },
-  { name: 'Оперативная память' },
-  { name: 'Накопители' },
-  { name: 'Мониторы' },
-];
-
-const products = [
-  {
-    name: 'AMD Ryzen 7 5700X OEM',
-    imageUrl: '/assets/cd544c1a7746cb99b220d5c90b1a2107a94a08112077e6015d2040a83afae4c5.jpg.webp',
-    categoryId: 1,
-  },
-  {
-    name: 'AMD Ryzen 7 7800X3D OEM',
-    imageUrl: '/assets/cd544c1a7746cb99b220d5c90b1a2107a94a08112077e6015d2040a83afae4c5.jpg.webp',
-    categoryId: 1,
-  },
-  {
-    name: 'NVIDIA GeForce RTX 4060',
-    imageUrl: '/assets/cd544c1a7746cb99b220d5c90b1a2107a94a08112077e6015d2040a83afae4c5.jpg.webp',
-    categoryId: 3,
-  },
+  { name: 'Процессоры', slug: 'processory' },
+  { name: 'Материнские платы', slug: 'materinskie-platy' },
+  { name: 'Видеокарты', slug: 'videokarty' },
+  { name: 'Оперативная память', slug: 'operativnaya-pamyat' },
+  { name: 'Накопители', slug: 'nakopiteli' },
+  { name: 'Мониторы', slug: 'monitory' },
 ];
 
 const users = [
@@ -83,13 +66,25 @@ export async function down() {
 }
 
 export async function up() {
+  const categoryIds = new Map<string, number>();
   for (const category of categories) {
-    await db.orm.public.Category.create({ name: category.name });
+    const created = await db.orm.public.Category.create(category);
+    categoryIds.set(category.slug, created.id);
   }
 
   const createdProducts = [];
-  for (const product of products) {
-    createdProducts.push(await db.orm.public.Product.create(product));
+  for (const product of productsMock) {
+    createdProducts.push(
+      await db.orm.public.Product.create({
+        name: product.name,
+        slug: product.slug,
+        brand: product.brand,
+        price: product.price,
+        imageUrl: product.image,
+        stock: product.stock,
+        categoryId: categoryIds.get(product.category)!,
+      }),
+    );
   }
 
   const createdUsers = [];
@@ -116,9 +111,13 @@ export async function up() {
 }
 
 export async function main() {
+  const truncateOnly = process.argv.includes('--truncate');
+
   try {
     await down();
-    await up();
+    if (!truncateOnly) {
+      await up();
+    }
   } catch (error) {
     console.error('Ошибка seed:', error);
     process.exitCode = 1;

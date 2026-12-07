@@ -69,7 +69,6 @@ export const CheckboxFiltersGroup: React.FC<Props> = ({
             value={item.value}
             endAdornment={item.endAdornment}
             checked={false}
-            onCheckedChange={(ids) => console.log(ids)}
           />
         ))}
         {items.length > limit && (
