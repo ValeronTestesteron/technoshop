@@ -12,6 +12,10 @@ export { ProductsGroupList } from './product-group-list';
 export { ThemeProvider } from './theme-provider';
 export { SearchInput } from './search-input';
 export { CartButton } from './cart-button';
+export { CartDrawer } from './cart-drawer';
+export { CountButton } from './count-button';
+export { CountIconButton } from './count-icon-button';
+
 export { ProductCardSkeleton } from './skeleton/product-card-skeleton';
 export { ProductGroupListSkeleton } from './skeleton/product-group-list-skeleton';
 export { TopBarSkeleton } from './skeleton/categories-skeleton';
