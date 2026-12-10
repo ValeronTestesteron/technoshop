@@ -10,7 +10,7 @@ export const SortPopup: React.FC<Props> = ({ className }) => {
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1 px-5 h-[50px] rounded-2xl cursor-pointer',
+        'inline-flex items-center gap-1 px-5 h-5 rounded-2xl cursor-pointer',
         className,
       )}>
       <ArrowUpDown size={16} />

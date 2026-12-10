@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 import { cn } from 'cn';
 import { useCategoryStore } from '@/app/store/category';
-import { Category } from '@/types/prisma';
+import { Category } from '@/types';
 
 interface Props {
   categories: Category[];
@@ -14,6 +14,10 @@ interface Props {
 
 export const Categories: React.FC<Props> = ({ categories, className }) => {
   const categoryActiveId = useCategoryStore((state) => state.activeId);
+
+  if (categories.length === 0) {
+    return <div>Категорий нет</div>;
+  }
 
   return (
     <nav aria-label="Категории товаров">

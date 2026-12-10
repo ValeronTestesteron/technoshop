@@ -1,23 +1,24 @@
-import { Container, Filter, Title, TopBar, ProductsGroupList } from '@/components/shared';
-import { db } from '@/prisma/db';
-import { connection } from 'next/server';
+import { Suspense } from 'react';
 
-export default async function Home() {
-  await connection();
-  const categories = await db.orm.public.Category.select('id', 'name', 'slug')
-    .include('products', (queryProduct) =>
-      queryProduct
-        .select('id', 'name', 'slug', 'shortDescription', 'brand', 'imageUrl', 'price')
-        .limit(6),
-    )
-    .all();
+import {
+  TopBarSkeleton,
+  Container,
+  Filter,
+  ProductGroupListSkeleton,
+  Title,
+} from '@/components/shared';
+import { HomeCatalog } from './_components/home-catalog';
+import { TopBar } from '@/components/shared/top-bar';
 
+export default function Home() {
   return (
     <>
       <Container>
         <Title size="xl" className="font-bold" text="Категории" />
       </Container>
-      <TopBar categories={categories} className="bg-background" />
+      <Suspense fallback={<TopBarSkeleton />}>
+        <TopBar className="bg-background scroll-mt-*" />
+      </Suspense>
 
       <Container className="mt-12 pb-10">
         <div className="flex gap-[50px]">
@@ -26,17 +27,9 @@ export default async function Home() {
           </div>
 
           <div className="flex-1">
-            {categories &&
-              categories.map((category) => (
-                <ProductsGroupList
-                  className="mb-12"
-                  key={category.id}
-                  title={category.name}
-                  sectionId={category.slug}
-                  categoryId={category.id}
-                  items={category.products}
-                />
-              ))}
+            <Suspense fallback={<ProductGroupListSkeleton itemsCount={6} />}>
+              <HomeCatalog />
+            </Suspense>
           </div>
         </div>
       </Container>

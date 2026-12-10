@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 import { cn } from 'cn';
 import { useClickAway, useDebounce } from 'react-use';
-import { Api } from '@/services/api-client';
+import { Api } from '@/services/api/api-client';
 
 import { Product } from '@/types/prisma';
 
