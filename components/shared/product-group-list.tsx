@@ -4,7 +4,7 @@ import React from 'react';
 import { useIntersection } from 'react-use';
 import { ProductCard, Title } from '@/components/shared';
 import { useCategoryStore } from '@/app/store/category';
-import { Product } from '@/types';
+import { Product } from '@/types/prisma';
 
 type ProductType = Pick<
   Product,

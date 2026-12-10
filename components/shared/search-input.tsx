@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 
 import { cn } from 'cn';
 import { useClickAway, useDebounce } from 'react-use';
 import { Api } from '@/services/api-client';
 
-import { Product } from '@/services/products';
+import { Product } from '@/types/prisma';
 
 import { Search, X } from 'lucide-react';
 import { Input, Skeleton } from '@/components/ui';

@@ -6,9 +6,9 @@ import Image from 'next/image';
 
 import { cn } from 'cn';
 
-import { Container, SearchInput } from '@/components/shared';
+import { CartButton, Container, SearchInput } from '@/components/shared';
 import { Button } from '@/components/ui';
-import { Contrast, Heart, ShoppingCart, User } from 'lucide-react';
+import { Contrast, Heart, User } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 interface Props {
@@ -41,10 +41,7 @@ export const Header: React.FC<Props> = ({ className }) => {
             <User size={16} />
             Войти
           </Button>
-          <Button size="lg" className="flex items-center gap-1">
-            <ShoppingCart size={16} />
-            Корзина 0
-          </Button>
+          <CartButton />
           <Button size="lg" className="flex items-center gap-1">
             <Heart size={16} />
             Избранное

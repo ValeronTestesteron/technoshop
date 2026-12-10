@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React from 'react';
 import { Categories, Container, SortPopup } from '@/components/shared';
-import { Category } from '@/types';
+import { Category } from '@/types/prisma';
 
 interface Props {
   categories: Category[];

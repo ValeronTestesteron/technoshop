@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 import { cn } from 'cn';
 import { useCategoryStore } from '@/app/store/category';
-import { Category } from '@/types';
+import { Category } from '@/types/prisma';
 
 interface Props {
   categories: Category[];
