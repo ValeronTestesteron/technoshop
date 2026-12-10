@@ -1,7 +1,9 @@
 import { Container, Filter, Title, TopBar, ProductsGroupList } from '@/components/shared';
 import { db } from '@/prisma/db';
+import { connection } from 'next/server';
 
 export default async function Home() {
+  await connection();
   const categories = await db.orm.public.Category.select('id', 'name', 'slug')
     .include('products', (queryProduct) =>
       queryProduct
