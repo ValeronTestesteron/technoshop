@@ -4,10 +4,16 @@ import React from 'react';
 import { useIntersection } from 'react-use';
 import { ProductCard, Title } from '@/components/shared';
 import { useCategoryStore } from '@/app/store/category';
+import { Product } from '@/types';
+
+type ProductType = Pick<
+  Product,
+  'id' | 'shortDescription' | 'brand' | 'imageUrl' | 'name' | 'price' | 'slug'
+>;
 
 interface Props {
   title: string;
-  items: any[];
+  items: ProductType[];
   categoryId: number;
   sectionId?: string;
   className?: string;
@@ -43,6 +49,7 @@ export const ProductsGroupList: React.FC<Props> = ({
             id={item.id}
             name={item.name}
             slug={item.slug}
+            shortDescription={item.shortDescription}
             price={item.price}
             imageUrl={item.imageUrl}
           />

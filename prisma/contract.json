@@ -551,6 +551,13 @@
                   }
                 }
               },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -576,6 +583,13 @@
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "shortDescription": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -633,6 +647,9 @@
                 "createdAt": {
                   "column": "createdAt"
                 },
+                "description": {
+                  "column": "description"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -644,6 +661,9 @@
                 },
                 "price": {
                   "column": "price"
+                },
+                "shortDescription": {
+                  "column": "shortDescription"
                 },
                 "slug": {
                   "column": "slug"
@@ -1298,6 +1318,11 @@
                     "precision": 3
                   }
                 },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -1320,6 +1345,11 @@
                 "price": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "shortDescription": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "slug": {
@@ -1594,7 +1624,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4a1ee2a7a7d3fe7d5e499ec3d86eb647194d82ff61efef2ae00a29d0fe9a6101"
+    "storageHash": "26f49706bab2d5545a3c1a7f8377ee3df3bff64b7bbd9fc3d0ec9281bdab4412"
   },
   "execution": {
     "executionHash": "9849aa5dbc919a88623e84fd7d3e8aaf9eac81a2afadbd6684df0af46e3f6a60",

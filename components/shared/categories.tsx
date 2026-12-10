@@ -5,23 +5,15 @@ import Link from 'next/link';
 
 import { cn } from 'cn';
 import { useCategoryStore } from '@/app/store/category';
-import { Category } from '@/services/categories';
-import { Api } from '@/services/api-client';
+import { Category } from '@/types';
 
 interface Props {
+  categories: Category[];
   className?: string;
 }
 
-export const Categories: React.FC<Props> = ({ className }) => {
+export const Categories: React.FC<Props> = ({ categories, className }) => {
   const categoryActiveId = useCategoryStore((state) => state.activeId);
-  const [categories, setCatigories] = React.useState<Category[]>([]);
-
-  React.useEffect(() => {
-    Api.categories
-      .getAll()
-      .then((items) => setCatigories(items))
-      .catch((error) => console.log(error));
-  }, []);
 
   return (
     <nav aria-label="Категории товаров">

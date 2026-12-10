@@ -34,6 +34,8 @@ model Product {
 
   name String
   slug String
+  shortDescription String
+  description String
   brand String
   price Int
   imageUrl String

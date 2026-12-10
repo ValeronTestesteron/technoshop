@@ -78,6 +78,8 @@ export async function up() {
       await db.orm.public.Product.create({
         name: product.name,
         slug: product.slug,
+        shortDescription: product.shortDescription,
+        description: product.description,
         brand: product.brand,
         price: product.price,
         imageUrl: product.image,

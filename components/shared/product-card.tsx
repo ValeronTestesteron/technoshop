@@ -9,12 +9,21 @@ interface Props {
   id: number;
   name: string;
   slug: string;
+  shortDescription: string;
   price: number;
   imageUrl: string;
   className?: string;
 }
 
-export const ProductCard: React.FC<Props> = ({ id, slug, name, price, imageUrl, className }) => {
+export const ProductCard: React.FC<Props> = ({
+  id,
+  slug,
+  name,
+  shortDescription,
+  price,
+  imageUrl,
+  className,
+}) => {
   return (
     <div className={className}>
       <Link href={`/product/${slug}`}>
@@ -29,7 +38,7 @@ export const ProductCard: React.FC<Props> = ({ id, slug, name, price, imageUrl, 
         </div>
         <Title text={name} size="sm" className="mb-1 mt-3 font-bold" />
         <p className="text-sm max-h-10 overflow-hidden text-sm leading-5 text-muted-foreground">
-          Lorem ipsum dolor sit amet consectetur.
+          {shortDescription}
         </p>
         <div className="flex justify-between items-center mt-5">
           <div className="text-2xl font-bold">{price} ₽</div>
