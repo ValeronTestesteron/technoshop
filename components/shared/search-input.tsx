@@ -18,7 +18,7 @@ interface Props {
   className?: string;
 }
 
-export const SearchInput: React.FC<Props> = ({ className, limit = 5 }) => {
+export const SearchInput: React.FC<Props> = ({ className, limit = 8 }) => {
   const [focused, setFocused] = React.useState(false);
   const [searchValue, setSearchValue] = React.useState('');
   const [products, setProducts] = React.useState<Product[]>([]);

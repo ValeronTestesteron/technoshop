@@ -1,5 +1,8 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
+import { useCartStore } from '@/app/store/cart';
 
 import {
   Sheet,
@@ -20,18 +23,36 @@ interface Props {
 }
 
 export const CartDrawer: React.FC<Props> = ({ children }) => {
+  const items = useCartStore((state) => state.items);
+  const totalAmount = useCartStore((state) => state.totalAmount);
+  const fetchCartItems = useCartStore((state) => state.fetchCartItems);
+
+  React.useEffect(() => {
+    fetchCartItems();
+  }, []);
+
   return (
     <Sheet>
       <SheetTrigger render={children} />
       <SheetContent className="flex flex-col justify-between pb-0">
         <SheetHeader>
           <SheetTitle>
-            В корзине <span className="font-bold">3 товара</span>
+            В корзине <span className="font-bold">{items.length} товара</span>
           </SheetTitle>
         </SheetHeader>
 
-        <CartDrawerItem />
-        <CartDrawerItem />
+        <div className="mt-2 flex-1 overflow-auto">
+          {items.map((cartItem) => (
+            <CartDrawerItem
+              key={cartItem.id}
+              name={cartItem.name}
+              shortDescription={cartItem.shortDescription}
+              imageUrl={cartItem.imageUrl}
+              price={cartItem.price}
+              quantity={cartItem.quantity}
+            />
+          ))}
+        </div>
 
         <SheetFooter className="bg-[#f4f4f6] dark:bg-[#2e2e2e]">
           <div className="w-full">
@@ -41,7 +62,7 @@ export const CartDrawer: React.FC<Props> = ({ children }) => {
                 <div className="flex-1 border-b border-y-border relative -top-1 mx-2" />
               </span>
 
-              <span className="font-bold text-lg">1000</span>
+              <span className="font-bold text-lg">{totalAmount} ₽</span>
             </div>
           </div>
 
