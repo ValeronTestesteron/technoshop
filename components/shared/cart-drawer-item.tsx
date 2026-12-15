@@ -11,6 +11,8 @@ interface Props {
   price: number;
   quantity: number;
   className?: string;
+  onClickCountButton?: (type: 'plus' | 'minus') => void;
+  onDeleteCartItem?: () => void;
 }
 
 export const CartDrawerItem: React.FC<Props> = ({
@@ -19,6 +21,8 @@ export const CartDrawerItem: React.FC<Props> = ({
   imageUrl,
   quantity,
   price,
+  onClickCountButton,
+  onDeleteCartItem,
   className,
 }) => {
   return (
@@ -32,16 +36,17 @@ export const CartDrawerItem: React.FC<Props> = ({
 
         <Trash2Icon
           className="absolute right-0 top-0 text-gray-400 cursor-pointer hover:text-gray-600"
+          onClick={onDeleteCartItem}
           size={16}
         />
 
         <hr className="my-3 border-y-border" />
 
         <div className="flex items-center justify-between">
-          <CountButton value={quantity} />
+          <CountButton onClick={onClickCountButton} value={quantity} />
 
           <div className="flex items-center gap-3">
-            <h2 className="font-bold text-lg">{price} ₽</h2>
+            <h2 className="font-bold text-lg">{price * quantity} ₽</h2>
           </div>
         </div>
       </div>

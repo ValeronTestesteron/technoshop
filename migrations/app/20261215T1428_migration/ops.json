@@ -1,0 +1,38 @@
+[
+  {
+    "id": "setDefault.CartItem.quantity",
+    "label": "Set default on \"CartItem\".\"quantity\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "quantity",
+        "table": "CartItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"quantity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "CartItem",
+          "quantity"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"quantity\" on \"CartItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"quantity\"",
+        "sql": "ALTER TABLE \"public\".\"CartItem\" ALTER COLUMN \"quantity\" SET DEFAULT 1"
+      }
+    ],
+    "postcheck": []
+  }
+]

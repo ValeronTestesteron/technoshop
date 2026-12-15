@@ -5,17 +5,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import { cn } from 'cn';
+import { useTheme } from 'next-themes';
+import { useCartStore } from '@/app/store/cart';
 
 import { CartButton, Container, SearchInput } from '@/components/shared';
 import { Button } from '@/components/ui';
 import { Contrast, Heart, User } from 'lucide-react';
-import { useTheme } from 'next-themes';
 
 interface Props {
   className?: string;
 }
 
 export const Header: React.FC<Props> = ({ className }) => {
+  const cart = useCartStore((state) => state.items);
   const { theme, setTheme } = useTheme();
 
   return (
@@ -41,7 +43,7 @@ export const Header: React.FC<Props> = ({ className }) => {
             <User size={16} />
             Войти
           </Button>
-          <CartButton />
+          <CartButton cartItemCount={cart.length} />
           <Button size="lg" className="flex items-center gap-1">
             <Heart size={16} />
             Избранное

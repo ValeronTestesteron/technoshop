@@ -17,7 +17,7 @@ export const getCartDetails = (data: CartDTO): CartDetails => {
     stock: item.productItem.stock,
   }));
 
-  const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalAmount = data.totalAmount;
 
   return { items, totalAmount };
 };

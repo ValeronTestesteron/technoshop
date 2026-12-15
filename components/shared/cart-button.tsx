@@ -7,15 +7,16 @@ import { CartDrawer } from '@/components/shared';
 import { ShoppingCart } from 'lucide-react';
 
 interface Props {
+  cartItemCount?: number;
   className?: string;
 }
 
-export const CartButton: React.FC<Props> = ({ className }) => {
+export const CartButton: React.FC<Props> = ({ cartItemCount, className }) => {
   return (
     <CartDrawer>
       <Button size="lg" className={cn('flex items-center gap-1', className)}>
         <ShoppingCart size={16} />
-        Корзина 0
+        Корзина {cartItemCount ?? 0}
       </Button>
     </CartDrawer>
   );

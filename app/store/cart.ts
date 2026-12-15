@@ -11,8 +11,8 @@ interface CartState {
   items: ICartItem[];
   fetchCartItems: () => Promise<void>;
   updateItemQuantity: (id: number, quantity: number) => Promise<void>;
-  addCartItem: (values: any) => Promise<void>;
-  removeCartItem: (id: number) => Promise<void>;
+  addCartItem: (id: number) => Promise<void>;
+  deleteCartItem: (id: number) => Promise<void>;
 }
 
 export const useCartStore = create<CartState>((set, get) => ({
@@ -23,14 +23,38 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   fetchCartItems: async () => {
     try {
-      const data = await Api.cart.fetchCart();
+      const data = await Api.cart.getCart();
       set({ ...getCartDetails(data), loading: false });
     } catch (e) {
       console.log(e);
       set({ loading: false, error: true });
     }
   },
-  updateItemQuantity: async (id: number, quantity: number) => {},
-  addCartItem: async (values: any) => {},
-  removeCartItem: async (id: number) => {},
+  updateItemQuantity: async (id: number, quantity: number) => {
+    try {
+      const data = await Api.cart.updateItemQuantity(id, quantity);
+      set({ ...getCartDetails(data), loading: false });
+    } catch (e) {
+      console.log(e);
+      set({ loading: false, error: true });
+    }
+  },
+  addCartItem: async (id: number) => {
+    try {
+      const data = await Api.cart.addCartItem(id);
+      set({ ...getCartDetails(data), loading: false });
+    } catch (e) {
+      console.log(e);
+      set({ loading: false, error: true });
+    }
+  },
+  deleteCartItem: async (id: number) => {
+    try {
+      const data = await Api.cart.deleteCartItem(id);
+      set({ ...getCartDetails(data), loading: false });
+    } catch (e) {
+      console.log(e);
+      set({ loading: false, error: true });
+    }
+  },
 }));

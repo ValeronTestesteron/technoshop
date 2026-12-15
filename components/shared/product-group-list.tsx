@@ -49,6 +49,7 @@ export const ProductsGroupList: React.FC<Props> = ({
         {items.map((item) => (
           <ProductCard
             key={item.id}
+            id={item.id}
             name={item.name}
             slug={item.slug}
             shortDescription={item.shortDescription}
