@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Header, ThemeProvider } from '@/components/shared';
+import { Toaster } from 'react-hot-toast';
 
 import { Nunito } from 'next/font/google';
 import './globals.css';
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             disableTransitionOnChange>
             <Header />
             {children}
+            <Toaster />
           </ThemeProvider>
         </main>
       </body>

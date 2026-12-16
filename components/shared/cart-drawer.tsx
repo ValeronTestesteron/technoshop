@@ -14,6 +14,7 @@ import {
   SheetFooter,
 } from '@/components/ui/sheet';
 import { CartDrawerItem } from './cart-drawer-item';
+import toast from 'react-hot-toast';
 
 import { ArrowRight } from 'lucide-react';
 
@@ -38,6 +39,15 @@ export const CartDrawer: React.FC<Props> = ({ children }) => {
     updateItemQuantity(id, newQuantity);
   };
 
+  const handleDeleteCartItem = async (id: number, name: string = '') => {
+    try {
+      await deleteCartItem(id);
+      toast.success(`Товар ${name} удален из корзины`);
+    } catch {
+      toast.error(`Не удалось удалить товар ${name} из корзины`);
+    }
+  };
+
   return (
     <Sheet>
       <SheetTrigger render={children} />
@@ -60,7 +70,7 @@ export const CartDrawer: React.FC<Props> = ({ children }) => {
               onClickCountButton={(type) =>
                 onClickCountButton(cartItem.id, cartItem.quantity, type)
               }
-              onDeleteCartItem={() => deleteCartItem(cartItem.id)}
+              onDeleteCartItem={() => handleDeleteCartItem(cartItem.id, cartItem.name)}
             />
           ))}
         </div>

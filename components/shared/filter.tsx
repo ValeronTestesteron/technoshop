@@ -1,13 +1,19 @@
-import { cn } from 'cn';
 import React from 'react';
+import { cn } from 'cn';
+
 import { Title, FilterCheckbox, RangeSlider, CheckboxFiltersGroup } from '@/components/shared';
 import { Input } from '@/components/ui';
 
 interface Props {
+  brands: string[];
+  minPrice: number;
+  maxPrice: number;
   className?: string;
 }
 
-export const Filter: React.FC<Props> = ({ className }) => {
+export const Filter: React.FC<Props> = ({ brands, minPrice, maxPrice, className }) => {
+  const brandsFilter = brands && brands.map((brand) => ({ text: brand, value: brand }));
+
   return (
     <div className={cn(className)}>
       <Title text="Фильтрация" size="sm" className="mb-5 font-bold" />
@@ -16,31 +22,30 @@ export const Filter: React.FC<Props> = ({ className }) => {
         <CheckboxFiltersGroup
           title="Бренд"
           className="mt-2 border-t border-y-border pt-6"
-          limit={3}
-          defaultItems={[
-            { text: 'Nike', value: '3' },
-            { text: 'Adidas', value: '4' },
-            { text: 'Apple', value: '5' },
-            { text: 'Samsung', value: '6' },
-            { text: 'Sony', value: '7' },
-          ]}
-          items={[
-            { text: 'Nike', value: '3' },
-            { text: 'Adidas', value: '4' },
-            { text: 'Apple', value: '5' },
-            { text: 'Samsung', value: '6' },
-            { text: 'Sony', value: '7' },
-          ]}
+          limit={6}
+          items={brandsFilter}
         />
 
         <div className="mt-3 border-y border-y-border py-6 pb-7">
           <p className="font-bold mb-3">Цена от и до:</p>
           <div className="flex gap-3 mb-5">
-            <Input type="number" placeholder="0" min={0} max={5000} defaultValue={0} />
-            <Input type="number" placeholder="5000" min={100} max={5000} defaultValue={0} />
+            <Input
+              type="number"
+              placeholder={String(minPrice)}
+              min={minPrice}
+              max={maxPrice}
+              defaultValue={minPrice}
+            />
+            <Input
+              type="number"
+              placeholder={String(maxPrice)}
+              min={minPrice}
+              max={maxPrice}
+              defaultValue={maxPrice}
+            />
           </div>
 
-          <RangeSlider min={0} max={5000} step={10} value={[0, 5000]} />
+          <RangeSlider min={minPrice} max={maxPrice} step={10} value={[minPrice, maxPrice]} />
         </div>
 
         <div className="border-b border-y-border py-2 pb-8">

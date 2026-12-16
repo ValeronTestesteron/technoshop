@@ -14,7 +14,6 @@ type Item = FilterChecboxProps;
 interface Props {
   title: string;
   items: Item[];
-  defaultItems: Item[];
   limit?: number;
   searchInputPlaceholder?: string;
   onChange?: (values: string[]) => void;
@@ -25,8 +24,7 @@ interface Props {
 export const CheckboxFiltersGroup: React.FC<Props> = ({
   title,
   items,
-  defaultItems,
-  limit = 5,
+  limit = 6,
   searchInputPlaceholder = 'Поиск...',
   className,
   onChange,
@@ -37,7 +35,9 @@ export const CheckboxFiltersGroup: React.FC<Props> = ({
 
   const checkboxList = showAll
     ? items.filter((item) => item.text.toLowerCase().includes(searchValue.trim().toLowerCase()))
-    : defaultItems.slice(0, limit);
+    : items
+        .filter((item) => item.text.toLowerCase().includes(searchValue.trim().toLowerCase()))
+        .slice(0, limit);
 
   return (
     <div className={className}>
@@ -72,7 +72,7 @@ export const CheckboxFiltersGroup: React.FC<Props> = ({
           />
         ))}
         {items.length > limit && (
-          <div className={cn(showAll && 'border-t border-t-border cursor-pointer pt-2 mb-2')}>
+          <div>
             <button onClick={() => setShowAll(!showAll)}>
               {showAll ? 'Скрыть' : 'Показать все'}
             </button>

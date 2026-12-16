@@ -4,19 +4,47 @@ import { cn } from 'cn';
 import { Button } from '@/components/ui';
 import { CartDrawer } from '@/components/shared';
 
-import { ShoppingCart } from 'lucide-react';
+import { LoaderCircle, ShoppingCart } from 'lucide-react';
 
 interface Props {
-  cartItemCount?: number;
+  totalAmount?: number;
+  countItems?: number;
+  loading?: boolean;
   className?: string;
 }
 
-export const CartButton: React.FC<Props> = ({ cartItemCount, className }) => {
+export const CartButton: React.FC<Props> = ({
+  totalAmount = 0,
+  countItems = 0,
+  loading,
+  className,
+}) => {
   return (
     <CartDrawer>
-      <Button size="lg" className={cn('flex items-center gap-1', className)}>
-        <ShoppingCart size={16} />
-        Корзина {cartItemCount ?? 0}
+      <Button
+        disabled={loading}
+        size="lg"
+        className={cn(
+          'flex items-center gap-1',
+          loading && 'w-32 bg-custom-disable hover:bg-custom-disable',
+          className,
+        )}>
+        {loading ? (
+          <LoaderCircle className="w-5 h-5 animate-spin" />
+        ) : (
+          <>
+            {totalAmount > 0 ? (
+              <>
+                <span className="pt-[1px]">{totalAmount} ₽</span>
+                <div className="h-5 border-r border-y-border mx-1"></div>
+                <ShoppingCart size={16} />
+                <span className="pt-[1px]">{countItems}</span>
+              </>
+            ) : (
+              <ShoppingCart size={16} />
+            )}
+          </>
+        )}
       </Button>
     </CartDrawer>
   );

@@ -23,6 +23,7 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   fetchCartItems: async () => {
     try {
+      set({ loading: true, error: false });
       const data = await Api.cart.getCart();
       set({ ...getCartDetails(data), loading: false });
     } catch (e) {
@@ -32,6 +33,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
   updateItemQuantity: async (id: number, quantity: number) => {
     try {
+      set({ loading: true, error: false });
       const data = await Api.cart.updateItemQuantity(id, quantity);
       set({ ...getCartDetails(data), loading: false });
     } catch (e) {
@@ -41,6 +43,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
   addCartItem: async (id: number) => {
     try {
+      set({ loading: true, error: false });
       const data = await Api.cart.addCartItem(id);
       set({ ...getCartDetails(data), loading: false });
     } catch (e) {
@@ -50,6 +53,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
   deleteCartItem: async (id: number) => {
     try {
+      set({ loading: true, error: false });
       const data = await Api.cart.deleteCartItem(id);
       set({ ...getCartDetails(data), loading: false });
     } catch (e) {

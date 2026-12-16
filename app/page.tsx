@@ -3,11 +3,11 @@ import { Suspense } from 'react';
 import {
   TopBarSkeleton,
   Container,
-  Filter,
   ProductGroupListSkeleton,
   Title,
 } from '@/components/shared';
 import { HomeCatalog } from './_components/home-catalog';
+import { FilterPanel } from './_components/filter-panel';
 import { TopBar } from '@/components/shared/top-bar';
 
 export default function Home() {
@@ -23,7 +23,9 @@ export default function Home() {
       <Container className="mt-12 pb-10">
         <div className="flex gap-[50px]">
           <div className="w-[280px]">
-            <Filter />
+            <Suspense fallback={<TopBarSkeleton />}>
+              <FilterPanel />
+            </Suspense>
           </div>
 
           <div className="flex-1">

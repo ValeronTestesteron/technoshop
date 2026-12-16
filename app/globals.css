@@ -35,6 +35,7 @@ html {
   --color-ring: var(--ring);
   --color-semigray: var(--semigray);
   --color-primary: var(--primary);
+  --color-custom-disable: var(--custom-disable);
 }
 
 @layer base {
@@ -45,6 +46,7 @@ html {
     --c-accent: #f97316;
     --c-gray: #e3e3e3;
     --c-border: #a7a7a7;
+    --c-custom-disable: #808080;
 
     --background: var(--c-body);
     --foreground: var(--c-text);
@@ -73,6 +75,7 @@ html {
     --ring: var(--c-accent);
     --semigray: var(--c-gray);
     --border-color: var(--c-border);
+    --custom-disable: var(--c-custom-disable);
     --radius: 18px;
   }
 

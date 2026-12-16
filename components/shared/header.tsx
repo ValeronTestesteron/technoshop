@@ -17,7 +17,9 @@ interface Props {
 }
 
 export const Header: React.FC<Props> = ({ className }) => {
-  const cart = useCartStore((state) => state.items);
+  const totalAmount = useCartStore((state) => state.totalAmount);
+  const countItems = useCartStore((state) => state.items);
+  const loading = useCartStore((state) => state.loading);
   const { theme, setTheme } = useTheme();
 
   return (
@@ -43,10 +45,9 @@ export const Header: React.FC<Props> = ({ className }) => {
             <User size={16} />
             Войти
           </Button>
-          <CartButton cartItemCount={cart.length} />
+          <CartButton totalAmount={totalAmount} countItems={countItems.length} loading={loading} />
           <Button size="lg" className="flex items-center gap-1">
             <Heart size={16} />
-            Избранное
           </Button>
           <Button
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
