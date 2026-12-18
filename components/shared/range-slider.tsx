@@ -13,11 +13,22 @@ type SliderProps = {
   formatLabel?: (value: number) => string;
   value?: number[] | readonly number[];
   onValueChange?: (values: number[]) => void;
+  onValueCommitted?: (values: number[]) => void;
 };
 
 const RangeSlider = React.forwardRef(
   (
-    { className, min, max, step, formatLabel, value, onValueChange, ...props }: SliderProps,
+    {
+      className,
+      min,
+      max,
+      step,
+      formatLabel,
+      value,
+      onValueChange,
+      onValueCommitted,
+      ...props
+    }: SliderProps,
     ref,
   ) => {
     const initialValue = Array.isArray(value) ? value : [min, max];
@@ -43,6 +54,7 @@ const RangeSlider = React.forwardRef(
         step={step}
         value={localValues}
         onValueChange={handleValueChange}
+        onValueCommitted={(next) => onValueCommitted?.(next as number[])}
         className={cn('relative flex w-full touch-none select-none mb-6 items-center', className)}
         {...props}>
         <SliderPrimitive.Control className="relative flex w-full items-center py-2">

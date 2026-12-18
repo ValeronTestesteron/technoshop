@@ -7,6 +7,8 @@ export { Filter } from './filter';
 export { FilterCheckbox } from './filter-checkbox';
 export { RangeSlider } from './range-slider';
 export { CheckboxFiltersGroup } from './checkbox-filters-group';
+export { CheckboxFiltersList } from './checkbox-filters-list';
+export { PriceFiltersGroup } from './price-filters-group';
 export { ProductCard } from './product-card';
 export { ProductsGroupList } from './product-group-list';
 export { ThemeProvider } from './theme-provider';

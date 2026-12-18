@@ -1,11 +1,6 @@
 import { Suspense } from 'react';
 
-import {
-  TopBarSkeleton,
-  Container,
-  ProductGroupListSkeleton,
-  Title,
-} from '@/components/shared';
+import { TopBarSkeleton, Container, ProductGroupListSkeleton, Title } from '@/components/shared';
 import { HomeCatalog } from './_components/home-catalog';
 import { FilterPanel } from './_components/filter-panel';
 import { TopBar } from '@/components/shared/top-bar';

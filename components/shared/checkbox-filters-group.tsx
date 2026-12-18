@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
+import { toggleCheckedValue } from '@/lib/toggle-checked-value';
 
 import { FilterCheckbox } from '@/components/shared';
 import { Input } from '@/components/ui';
 
 import { FilterChecboxProps } from '@/components/shared/filter-checkbox';
-import { cn } from 'cn';
 import { Search, X } from 'lucide-react';
 
 type Item = FilterChecboxProps;
@@ -15,9 +15,9 @@ interface Props {
   title: string;
   items: Item[];
   limit?: number;
+  selectedBrands?: string[];
   searchInputPlaceholder?: string;
-  onChange?: (values: string[]) => void;
-  defaultValue?: string[];
+  onChangeBrands: (brands: string[]) => void;
   className?: string;
 }
 
@@ -25,19 +25,20 @@ export const CheckboxFiltersGroup: React.FC<Props> = ({
   title,
   items,
   limit = 6,
+  selectedBrands = [],
   searchInputPlaceholder = 'Поиск...',
+  onChangeBrands,
   className,
-  onChange,
-  defaultValue,
 }) => {
   const [showAll, setShowAll] = React.useState(false);
   const [searchValue, setSearchValue] = React.useState('');
 
-  const checkboxList = showAll
-    ? items.filter((item) => item.text.toLowerCase().includes(searchValue.trim().toLowerCase()))
-    : items
-        .filter((item) => item.text.toLowerCase().includes(searchValue.trim().toLowerCase()))
-        .slice(0, limit);
+  const filteredCheckboxs = items.filter((item) =>
+    item.text.toLowerCase().includes(searchValue.trim().toLowerCase()),
+  );
+
+  const checkboxList =
+    showAll || searchValue.trim() !== '' ? filteredCheckboxs : filteredCheckboxs.slice(0, limit);
 
   return (
     <div className={className}>
@@ -61,24 +62,23 @@ export const CheckboxFiltersGroup: React.FC<Props> = ({
         )}
       </div>
 
-      <div className="flex flex-col gap-4 max-h-100 pr-2 overflow-auto scrollbar">
+      <div className="flex flex-col gap-4 max-h-76 pr-2 overflow-auto scrollbar">
         {checkboxList.map((item, index) => (
           <FilterCheckbox
-            key={index}
+            key={item.value}
             text={item.text}
             value={item.value}
             endAdornment={item.endAdornment}
-            checked={false}
+            checked={selectedBrands.includes(item.value)}
+            onCheckedChange={() => onChangeBrands(toggleCheckedValue(selectedBrands, item.value))}
           />
         ))}
-        {items.length > limit && (
-          <div>
-            <button onClick={() => setShowAll(!showAll)}>
-              {showAll ? 'Скрыть' : 'Показать все'}
-            </button>
-          </div>
-        )}
       </div>
+      {filteredCheckboxs.length > limit && (
+        <div className="mt-4 cursor-pointer">
+          <div onClick={() => setShowAll(!showAll)}>{showAll ? 'Скрыть' : 'Показать все'}</div>
+        </div>
+      )}
     </div>
   );
 };
