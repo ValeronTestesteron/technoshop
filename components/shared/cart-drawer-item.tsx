@@ -11,6 +11,7 @@ interface Props {
   price: number;
   quantity: number;
   className?: string;
+  disabled?: boolean;
   onClickCountButton?: (type: 'plus' | 'minus') => void;
   onDeleteCartItem?: () => void;
 }
@@ -21,12 +22,18 @@ export const CartDrawerItem: React.FC<Props> = ({
   imageUrl,
   quantity,
   price,
+  disabled,
   onClickCountButton,
   onDeleteCartItem,
   className,
 }) => {
   return (
-    <div className={cn('flex bg-[#f4f4f6] dark:bg-[#2e2e2e] p-5 gap-6 mb-2', className)}>
+    <div
+      className={cn(
+        'flex bg-[#f4f4f6] dark:bg-[#2e2e2e] p-5 gap-6 mb-2',
+        disabled && 'opacity-50 pointer-events-none',
+        className,
+      )}>
       <img className="w-[60px] h-[60px]" src={imageUrl} />
       <div className="relative flex-1">
         <div className="flex items-center justify-between">

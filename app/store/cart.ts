@@ -53,12 +53,21 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
   deleteCartItem: async (id: number) => {
     try {
-      set({ loading: true, error: false });
+      set((state) => ({
+        loading: true,
+        error: false,
+        items: state.items.map((item) => (item.id === id ? { ...item, disabled: true } : item)),
+      }));
       const data = await Api.cart.deleteCartItem(id);
-      set({ ...getCartDetails(data), loading: false });
+      set({ ...getCartDetails(data), loading: false, error: false });
     } catch (e) {
       console.log(e);
-      set({ loading: false, error: true });
+      set((state) => ({
+        error: true,
+        loading: false,
+        items: state.items.map((item) => (item.id === id ? { ...item, disabled: false } : item)),
+      }));
+      throw e;
     }
   },
 }));

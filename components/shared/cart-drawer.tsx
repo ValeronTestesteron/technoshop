@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useCartStore } from '@/app/store/cart';
+import { cn } from 'cn';
 
 import {
   Sheet,
@@ -14,9 +15,10 @@ import {
   SheetFooter,
 } from '@/components/ui/sheet';
 import { CartDrawerItem } from './cart-drawer-item';
+import { CartEmpty } from '@/components/shared';
 import toast from 'react-hot-toast';
 
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, LoaderCircle } from 'lucide-react';
 
 interface Props {
   children: React.ReactElement;
@@ -25,6 +27,7 @@ interface Props {
 
 export const CartDrawer: React.FC<Props> = ({ children }) => {
   const items = useCartStore((state) => state.items);
+  const cartLoading = useCartStore((state) => state.loading);
   const totalAmount = useCartStore((state) => state.totalAmount);
   const fetchCartItems = useCartStore((state) => state.fetchCartItems);
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity);
@@ -52,48 +55,64 @@ export const CartDrawer: React.FC<Props> = ({ children }) => {
     <Sheet>
       <SheetTrigger render={children} />
       <SheetContent className="flex flex-col justify-between pb-0">
-        <SheetHeader>
-          <SheetTitle>
-            В корзине <span className="font-bold">{items.length} товара</span>
-          </SheetTitle>
-        </SheetHeader>
+        {items.length === 0 ? (
+          <CartEmpty />
+        ) : (
+          <>
+            <SheetHeader>
+              <SheetTitle>
+                В корзине <span className="font-bold">{items.length} товара</span>
+              </SheetTitle>
+            </SheetHeader>
 
-        <div className="mt-2 flex-1 overflow-auto">
-          {items.map((cartItem) => (
-            <CartDrawerItem
-              key={cartItem.id}
-              name={cartItem.name}
-              shortDescription={cartItem.shortDescription}
-              imageUrl={cartItem.imageUrl}
-              price={cartItem.price}
-              quantity={cartItem.quantity}
-              onClickCountButton={(type) =>
-                onClickCountButton(cartItem.id, cartItem.quantity, type)
-              }
-              onDeleteCartItem={() => handleDeleteCartItem(cartItem.id, cartItem.name)}
-            />
-          ))}
-        </div>
-
-        <SheetFooter className="bg-[#f4f4f6] dark:bg-[#2e2e2e]">
-          <div className="w-full">
-            <div className="flex mb-4">
-              <span className="flex flex-1 text-lg">
-                Итого
-                <div className="flex-1 border-b border-y-border relative -top-1 mx-2" />
-              </span>
-
-              <span className="font-bold text-lg">{totalAmount} ₽</span>
+            <div className="mt-2 flex-1 overflow-auto">
+              {items.map((cartItem) => (
+                <CartDrawerItem
+                  key={cartItem.id}
+                  name={cartItem.name}
+                  shortDescription={cartItem.shortDescription}
+                  imageUrl={cartItem.imageUrl}
+                  price={cartItem.price}
+                  quantity={cartItem.quantity}
+                  disabled={cartItem.disabled}
+                  onClickCountButton={(type) =>
+                    onClickCountButton(cartItem.id, cartItem.quantity, type)
+                  }
+                  onDeleteCartItem={() => handleDeleteCartItem(cartItem.id, cartItem.name)}
+                />
+              ))}
             </div>
-          </div>
 
-          <Link href="/checkout" type="submit" className="w-full h-12 text-base">
-            <div className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/80">
-              Оформить заказ
-              <ArrowRight className="w-5 ml-2" />
-            </div>
-          </Link>
-        </SheetFooter>
+            <SheetFooter className="bg-[#f4f4f6] dark:bg-[#2e2e2e]">
+              <div className="w-full">
+                <div className="flex mb-4">
+                  <span className="flex flex-1 text-lg">
+                    Итого
+                    <div className="flex-1 border-b border-y-border relative -top-1 mx-2" />
+                  </span>
+
+                  <span className="font-bold text-lg">{totalAmount} ₽</span>
+                </div>
+              </div>
+
+              <Link href="/checkout" type="submit" className="w-full h-12 text-base">
+                <div
+                  className={cn(
+                    'flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/80',
+                    cartLoading && 'bg-custom-disable hover:bg-custom-disable',
+                  )}>
+                  {cartLoading ? (
+                    <LoaderCircle className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <>
+                      Оформить заказ <ArrowRight className="w-5 ml-2" />
+                    </>
+                  )}
+                </div>
+              </Link>
+            </SheetFooter>
+          </>
+        )}
       </SheetContent>
     </Sheet>
   );

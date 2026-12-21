@@ -22,4 +22,5 @@ export type ICartItem = {
   shortDescription: string;
   stock: number;
   quantity: number;
+  disabled?: boolean;
 };

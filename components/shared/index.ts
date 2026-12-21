@@ -15,6 +15,7 @@ export { ThemeProvider } from './theme-provider';
 export { SearchInput } from './search-input';
 export { CartButton } from './cart-button';
 export { CartDrawer } from './cart-drawer';
+export { CartEmpty } from './cart-empty';
 export { CountButton } from './count-button';
 export { CountIconButton } from './count-icon-button';
 
