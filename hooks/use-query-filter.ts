@@ -14,6 +14,7 @@ const DEFAULT_MAX_PRICE = 5000;
 
 export const useQueryFilter = (minPrice = DEFAULT_MIN_PRICE, maxPrice = DEFAULT_MAX_PRICE) => {
   const searchParams = useSearchParams();
+  const currentQuery = searchParams.toString();
   const router = useRouter();
   const brandQuery = searchParams.get('brand');
   const priceFromQuery = Number(searchParams.get('priceFrom'));
@@ -43,8 +44,10 @@ export const useQueryFilter = (minPrice = DEFAULT_MIN_PRICE, maxPrice = DEFAULT_
       arrayFormat: 'comma',
     });
 
+    if (query === currentQuery) return;
+
     router.replace(`?${query}`, { scroll: false });
-  }, [filterQuery]);
+  }, [filterQuery, currentQuery, minPrice, maxPrice, router]);
 
   return {
     filterQuery,

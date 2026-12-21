@@ -21,7 +21,6 @@ interface Props {
 export const Filter: React.FC<Props> = ({ brands, minPrice = 0, maxPrice = 5000, className }) => {
   const brandsFilter = brands && brands.map((brand) => ({ text: brand, value: brand }));
   const { filterQuery, onUpdateFilter } = useQueryFilter(minPrice, maxPrice);
-  console.log(filterQuery.inStock);
 
   return (
     <div className={cn(className)}>

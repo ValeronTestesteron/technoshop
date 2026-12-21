@@ -21,3 +21,4 @@ export { CountIconButton } from './count-icon-button';
 export { ProductCardSkeleton } from './skeleton/product-card-skeleton';
 export { ProductGroupListSkeleton } from './skeleton/product-group-list-skeleton';
 export { TopBarSkeleton } from './skeleton/categories-skeleton';
+export { FilterPanelSkeleton } from './skeleton/filter-panel-skeleton';
